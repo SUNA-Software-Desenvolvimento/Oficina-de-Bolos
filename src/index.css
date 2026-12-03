@@ -1,0 +1,170 @@
+/*
+  Oficina de Bolos — tokens de design
+  Paleta derivada da logo original: chocolate #754B27, cereja #F15C28, pêssego #F6D5B5.
+  Ver DESIGN.md para papéis e regras de uso.
+*/
+@import '@fontsource-variable/fraunces/full.css';
+@import '@fontsource-variable/fraunces/full-italic.css';
+@import '@fontsource-variable/plus-jakarta-sans';
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Fraunces Variable', 'Iowan Old Style', serif;
+  --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /* Chocolate — cor principal */
+  --color-cocoa-950: #24140a;
+  --color-cocoa-900: #3a2213;
+  --color-cocoa-800: #4e2e19;
+  --color-cocoa-700: #754b27;
+  --color-cocoa-500: #9a6a40;
+  --color-cocoa-300: #c7a383;
+
+  /* Caramelo — secundária */
+  --color-caramel-500: #b97a3c;
+  --color-caramel-400: #d39a5b;
+  --color-caramel-200: #efd2ab;
+
+  /* Creme / baunilha — fundos */
+  --color-vanilla-50: #fcf5ec;
+  --color-vanilla-100: #f8ecdc;
+  --color-peach-200: #f6d5b5;
+  --color-peach-100: #fae6d2;
+  --color-crumb: #fffbf6;
+
+  /* Vermelho queimado — destaque */
+  --color-cherry-400: #f15c28;
+  --color-cherry-600: #b83d17;
+  --color-cherry-700: #9a3112;
+
+  /* Texto */
+  --color-ink: #24140a;
+  --color-ink-soft: #6b4a33;
+
+  --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --radius-shell: 2rem;
+  --radius-core: calc(2rem - 0.375rem);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-vanilla-50 font-sans text-ink antialiased;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-variation-settings: 'SOFT' 100, 'WONK' 0, 'opsz' 96;
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+    line-height: 1.04;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-cherry-400);
+    outline-offset: 3px;
+    border-radius: 999px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Casca dupla (outer shell + inner core) para cards e painéis */
+  .shell {
+    border-radius: var(--radius-shell);
+    padding: 0.375rem;
+    background: rgb(117 75 39 / 0.06);
+    box-shadow: inset 0 0 0 1px rgb(117 75 39 / 0.08);
+  }
+  .shell-dark {
+    border-radius: var(--radius-shell);
+    padding: 0.375rem;
+    background: rgb(255 251 246 / 0.05);
+    box-shadow: inset 0 0 0 1px rgb(255 251 246 / 0.1);
+  }
+  .core {
+    border-radius: var(--radius-core);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.7),
+      0 18px 40px -28px rgb(58 34 19 / 0.45);
+  }
+
+  /* Papel pautado do caderno de receitas (seção Nossa história) */
+  .notebook {
+    background-color: #fffdf8;
+    background-image:
+      linear-gradient(90deg, transparent 3.25rem, rgb(184 61 23 / 0.35) 3.25rem, rgb(184 61 23 / 0.35) calc(3.25rem + 1px), transparent calc(3.25rem + 1px)),
+      repeating-linear-gradient(180deg, transparent 0, transparent 1.95rem, rgb(117 75 39 / 0.13) 1.95rem, rgb(117 75 39 / 0.13) 2rem);
+  }
+}
+
+@layer utilities {
+  .reveal {
+    opacity: 0;
+    transform: translateY(2.5rem);
+    filter: blur(6px);
+    transition:
+      opacity 0.9s var(--ease-out-soft),
+      transform 0.9s var(--ease-out-soft),
+      filter 0.9s var(--ease-out-soft);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes drip-sway {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(1.06);
+  }
+}
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(-1deg);
+  }
+}
